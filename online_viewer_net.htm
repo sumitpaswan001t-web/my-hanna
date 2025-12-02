@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My Hanna ❤️</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Styles -->
+    <style>
+        /* Typography */
+        h1, h2, .script-font {
+            font-family: 'Great Vibes', cursive;
+        }
+        body {
+            font-family: 'Nunito', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+            will-change: opacity, visibility;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Floating Animation for Hero Image */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .float-img {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Heart Beating Animation */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+        .heart-beat {
+            animation: heartbeat 2s infinite;
+        }
+
+        /* Dotted Line Animation for Distance */
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+        .path-line {
+            stroke-dasharray: 10;
+            stroke-dashoffset: 100;
+            animation: dash 5s linear infinite;
+        }
+        
+        /* Pill Hover Effect */
+        .pill-hover:hover {
+            transform: scale(1.05) rotate(2deg);
+            background-color: #fce7f3; /* pink-100 */
+        }
+        /* Mobile Active State for Pills */
+        .pill-hover:active {
+            transform: scale(0.95);
+            background-color: #fbcfe8; /* pink-200 */
+        }
+
+        /* Falling Petals Animation */
+        @keyframes falling {
+            0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) translateX(20px) rotate(360deg); opacity: 0; }
+        }
+        .petal {
+            position: absolute;
+            background-color: #fecdd3;
+            border-radius: 100% 0% 100% 0%;
+            animation: falling 10s linear infinite;
+            z-index: 1;
+        }
+
+        /* Envelope Styles */
+        .envelope-container {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .envelope-content {
+            transition: max-height 1s ease-in-out, opacity 1s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .envelope-content.open {
+            max-height: 1200px;
+            opacity: 1;
+        }
+        
+        /* Lightbox */
+        #lightbox {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            inset: 0; /* Ensures full cover on mobile */
+            background-color: rgba(0,0,0,0.95);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        #lightbox.active {
+            display: flex;
+        }
+        #lightbox img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 8px;
+            box-shadow: 0 0 20px rgba(255,255,255,0.2);
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased overflow-x-hidden relative">
+
+    <!-- FLOATING MUSIC BUTTON (Optimized Position for Mobile Safe Areas) -->
+    <div class="fixed bottom-10 right-6 z-50">
+        <button onclick="toggleMusic()" class="bg-white/80 backdrop-blur-sm p-4 rounded-full shadow-lg border border-rose-200 hover:scale-110 active:scale-90 transition-transform text-rose-500 group">
+            <i data-lucide="music" class="group-hover:animate-spin" size="24"></i>
+        </button>
+        <!-- Hidden Audio Element -->
+        <!-- <audio id="bg-music" loop src="your-song.mp3"></audio> -->
+    </div>
+
+    <!-- HERO SECTION -->
+    <section class="min-h-screen flex flex-col justify-center items-center relative overflow-hidden bg-gradient-to-b from-rose-50 via-white to-stone-50 px-4">
+        <!-- Falling Petals (Generated by JS) -->
+        <div id="petals-container" class="absolute inset-0 pointer-events-none overflow-hidden"></div>
+
+        <!-- Floating Hearts Background -->
+        <div class="absolute top-10 left-10 text-rose-200 animate-pulse delay-100"><i data-lucide="heart" size="40"></i></div>
+        <div class="absolute bottom-20 left-10 text-rose-200 animate-pulse delay-700"><i data-lucide="heart" size="56"></i></div>
+        <div class="absolute top-1/2 right-8 text-rose-100 animate-pulse delay-300"><i data-lucide="heart" size="32"></i></div>
+
+        <div class="z-10 text-center max-w-4xl mx-auto mt-[-10vh]">
+            <span class="text-rose-500 font-bold tracking-widest text-xs md:text-sm uppercase mb-4 block animate-fade-in-down">For my favorite person</span>
+            
+            <!-- Optimized Title Size for Mobile -->
+            <h1 class="text-5xl md:text-8xl text-rose-600 mb-6 font-normal script-font drop-shadow-sm leading-tight">
+                Hi Sweetie
+            </h1>
+            
+            <p class="text-base md:text-xl text-stone-600 mb-8 max-w-xs md:max-w-lg mx-auto leading-relaxed">
+                From India to the Philippines, I made this little corner of the internet just for you.
+            </p>
+
+            <!-- Placeholder for Main Hero Image -->
+            <div class="relative w-56 h-56 md:w-80 md:h-80 mx-auto mb-10">
+                <div class="absolute inset-0 bg-rose-300 rounded-full blur-2xl opacity-30 animate-pulse"></div>
+                <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?q=80&w=600&auto=format&fit=crop" 
+                     alt="My Hanna" 
+                     class="w-full h-full object-cover rounded-full border-4 border-white shadow-2xl float-img relative z-10">
+                <div class="absolute -bottom-2 -right-2 bg-white p-2 md:p-3 rounded-full shadow-lg z-20 heart-beat border border-rose-100">
+                    <span class="text-xl md:text-2xl">🇵🇭</span>
+                </div>
+            </div>
+
+            <button onclick="document.getElementById('about').scrollIntoView()" class="group bg-rose-500 hover:bg-rose-600 text-white px-8 py-3 rounded-full transition-all shadow-lg hover:shadow-rose-300 flex items-center gap-2 mx-auto hover:-translate-y-1 active:scale-95 text-sm md:text-base">
+                Scroll with me
+                <i data-lucide="arrow-down" class="group-hover:translate-y-1 transition-transform" size="18"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ABOUT HER -->
+    <section id="about" class="py-20 px-6 md:px-8 max-w-6xl mx-auto fade-in-section">
+        <div class="text-center mb-12 md:mb-16">
+            <h2 class="text-4xl md:text-5xl text-rose-500 script-font mb-4">Who You Are To Me</h2>
+            <div class="h-1 w-20 bg-rose-300 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-center gap-10 md:gap-16">
+            <!-- Image Side -->
+            <div class="w-full md:w-1/2 relative group px-2">
+                <div class="absolute inset-0 bg-rose-200 transform rotate-3 rounded-2xl transition-transform group-hover:rotate-6"></div>
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=800&auto=format&fit=crop" 
+                     alt="Hanna Smiling" 
+                     class="relative w-full rounded-2xl shadow-xl transform -rotate-2 group-hover:rotate-0 transition-all duration-500 object-cover h-80 md:h-96">
+            </div>
+
+            <!-- Text Side -->
+            <div class="w-full md:w-1/2 space-y-6 text-center md:text-left">
+                <h3 class="text-2xl font-bold text-stone-800 flex items-center justify-center md:justify-start gap-2">
+                    My Filipina Princess <i data-lucide="crown" class="text-yellow-400 fill-yellow-400" size="20"></i>
+                </h3>
+                <p class="text-stone-600 leading-relaxed text-lg">
+                    You are the girl from the Philippines who somehow reached across the ocean and stole the heart of a boy in India. 
+                </p>
+                <p class="text-stone-600 leading-relaxed text-lg">
+                    When you call me <strong>"Sweetie"</strong>, my whole day gets better. I don't just love you for how beautiful you are, but for your kindness, your laugh, and the way you make me feel close to you even when we are miles apart.
+                </p>
+                <div class="p-4 md:p-6 bg-gradient-to-r from-rose-50 to-white border-l-4 border-rose-400 rounded-r-lg shadow-sm mx-2 md:mx-0">
+                    <p class="italic text-rose-700 font-medium text-lg">"You are my Hanna, today and always."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUR STORY / TIMELINE -->
+    <section class="py-20 bg-white px-4 fade-in-section">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl text-rose-500 script-font">Our Story</h2>
+                <p class="text-stone-400 mt-2">Little moments from India to Philippines</p>
+            </div>
+
+            <div class="relative">
+                <!-- Vertical Line (Left on mobile, Center on desktop) -->
+                <div class="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-0.5 h-full bg-rose-200"></div>
+
+                <!-- Memory 1 -->
+                <div class="relative mb-12">
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full">
+                        <!-- Desktop: Left Side content -->
+                        <div class="w-full md:w-5/12 order-2 md:order-1 pl-12 md:pl-0 pr-0 md:pr-8 md:text-right text-left mt-2 md:mt-0">
+                            <div class="bg-white p-6 rounded-xl shadow-md border border-stone-100 hover:shadow-xl transition-all hover:-translate-y-1">
+                                <h4 class="font-bold text-lg text-rose-500">First Time We Talked</h4>
+                                <p class="text-sm text-stone-500 mt-2">I didn't know then that a simple message would change my life forever. I just knew I wanted to talk to you more.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Dot -->
+                        <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 bg-rose-500 rounded-full border-4 border-white z-10 flex items-center justify-center text-white text-[10px]">
+                           <i data-lucide="message-circle" size="14"></i>
+                        </div>
+
+                        <!-- Date/Label -->
+                        <div class="w-full md:w-5/12 order-1 md:order-2 pl-12 md:pl-8 text-left">
+                            <span class="text-xs font-bold tracking-widest text-stone-400 uppercase">The Beginning</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 2 -->
+                <div class="relative mb-12">
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full">
+                        <!-- Label -->
+                        <div class="w-full md:w-5/12 order-1 md:order-1 pl-12 md:pl-0 md:pr-8 text-left md:text-right">
+                            <span class="text-xs font-bold tracking-widest text-stone-400 uppercase">The Connection</span>
+                        </div>
+                        
+                        <!-- Dot -->
+                        <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 bg-rose-500 rounded-full border-4 border-white z-10 flex items-center justify-center text-white text-[10px]">
+                            <i data-lucide="heart" size="14" class="fill-current"></i>
+                        </div>
+                        
+                        <!-- Content Box -->
+                        <div class="w-full md:w-5/12 order-2 md:order-2 pl-12 md:pl-8 mt-2 md:mt-0 text-left">
+                            <div class="bg-white p-6 rounded-xl shadow-md border border-stone-100 hover:shadow-xl transition-all hover:-translate-y-1">
+                                <h4 class="font-bold text-lg text-rose-500">Becoming "Sweetie"</h4>
+                                <p class="text-sm text-stone-500 mt-2">Late night calls, learning about each other's worlds, and that first time you called me Sweetie.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Memory 3 -->
+                <div class="relative">
+                    <div class="flex flex-col md:flex-row items-center justify-between w-full">
+                        <!-- Content Box -->
+                        <div class="w-full md:w-5/12 order-2 md:order-1 pl-12 md:pl-0 pr-0 md:pr-8 md:text-right text-left mt-2 md:mt-0">
+                            <div class="bg-white p-6 rounded-xl shadow-md border border-stone-100 hover:shadow-xl transition-all hover:-translate-y-1">
+                                <h4 class="font-bold text-lg text-rose-500">Dreaming of Meeting</h4>
+                                <p class="text-sm text-stone-500 mt-2">Counting down the days until these miles disappear and I can finally hold your hand.</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Dot -->
+                        <div class="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-8 h-8 bg-rose-500 rounded-full border-4 border-white z-10 flex items-center justify-center text-white text-[10px]">
+                            <i data-lucide="plane" size="14"></i>
+                        </div>
+                        
+                        <!-- Label -->
+                        <div class="w-full md:w-5/12 order-1 md:order-2 pl-12 md:pl-8 text-left">
+                             <span class="text-xs font-bold tracking-widest text-stone-400 uppercase">The Future</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- DISTANCE SECTION -->
+    <section class="py-20 md:py-24 bg-rose-900 text-white px-4 fade-in-section overflow-hidden relative">
+        <div class="absolute inset-0 opacity-10" style="background-image: url('https://www.transparenttextures.com/patterns/stardust.png');"></div>
+        
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <h2 class="text-4xl md:text-5xl script-font mb-4">Miles Between Us</h2>
+            <p class="text-rose-200 mb-12 font-light">But only a heartbeat away</p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-24">
+                <!-- India -->
+                <div class="text-center group">
+                    <div class="relative w-28 h-28 md:w-32 md:h-32 bg-white/10 backdrop-blur-md rounded-full flex flex-col items-center justify-center shadow-2xl mx-auto mb-4 border-2 border-rose-500 group-hover:border-white transition-colors">
+                        <span class="text-xl md:text-2xl font-mono" id="india-time">00:00</span>
+                        <span class="text-[10px] md:text-xs text-rose-300 uppercase tracking-widest mt-1">IST</span>
+                        <div class="absolute -bottom-3 bg-white text-rose-900 text-[10px] md:text-xs px-2 py-1 rounded-full font-bold">🇮🇳 India</div>
+                    </div>
+                    <p class="text-rose-200 text-sm">Me</p>
+                </div>
+
+                <!-- Animated Path (Mobile: Arrow, Desktop: Path) -->
+                <div class="flex flex-col items-center justify-center w-full md:w-48 my-4 md:my-0">
+                    <!-- Desktop SVG -->
+                    <div class="hidden md:block relative w-full h-12">
+                        <svg class="w-full h-full" viewBox="0 0 200 40">
+                            <path d="M10,20 Q100,0 190,20" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="5,5" />
+                            <path class="path-line" d="M10,20 Q100,0 190,20" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-rose-800 p-2 rounded-full border border-rose-600 animate-pulse">
+                            <i data-lucide="heart" size="16" class="fill-rose-500 text-rose-500"></i>
+                        </div>
+                    </div>
+                    <!-- Mobile Arrow -->
+                    <div class="md:hidden text-rose-300 animate-bounce">
+                        <i data-lucide="arrow-down" size="24"></i>
+                    </div>
+                    <p class="text-xs text-rose-300 mt-2 tracking-widest uppercase">4,500+ km</p>
+                </div>
+
+                <!-- Philippines -->
+                <div class="text-center group">
+                    <div class="relative w-28 h-28 md:w-32 md:h-32 bg-white/10 backdrop-blur-md rounded-full flex flex-col items-center justify-center shadow-2xl mx-auto mb-4 border-2 border-rose-500 group-hover:border-white transition-colors">
+                         <span class="text-xl md:text-2xl font-mono" id="ph-time">00:00</span>
+                         <span class="text-[10px] md:text-xs text-rose-300 uppercase tracking-widest mt-1">PHT</span>
+                         <div class="absolute -bottom-3 bg-white text-rose-900 text-[10px] md:text-xs px-2 py-1 rounded-full font-bold">🇵🇭 Hanna</div>
+                    </div>
+                    <p class="text-rose-200 text-sm">My Hanna</p>
+                </div>
+            </div>
+
+            <p class="mt-12 md:mt-16 text-lg md:text-xl font-light max-w-2xl mx-auto leading-relaxed opacity-90 italic px-4">
+                "We look at the same moon. One day, it won't be a screen between us, it will be my hand holding yours."
+            </p>
+        </div>
+    </section>
+
+    <!-- GALLERY (With Lightbox - Added Touch Feedback) -->
+    <section class="py-20 px-4 max-w-6xl mx-auto fade-in-section">
+        <div class="text-center mb-10 md:mb-12">
+            <h2 class="text-4xl md:text-5xl text-rose-500 script-font">Gallery of You</h2>
+            <p class="text-stone-500 mt-2 text-sm md:text-base">My favorite view in the world (Tap to zoom)</p>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-6">
+            <!-- Photo 1 -->
+            <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer active:scale-95 transition-transform duration-200" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Hanna Photo 1">
+                <div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition duration-300 flex items-center justify-center opacity-0 group-hover:opacity-100">
+                    <i data-lucide="zoom-in" class="text-white"></i>
+                </div>
+            </div>
+            <!-- Photo 2 -->
+            <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer active:scale-95 transition-transform duration-200" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1524638431109-93d95c968f03?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Hanna Photo 2">
+            </div>
+            <!-- Photo 3 -->
+            <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer active:scale-95 transition-transform duration-200" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1518568814500-bf0f8d125f46?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Hanna Photo 3">
+            </div>
+            <!-- Photo 4 -->
+            <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer active:scale-95 transition-transform duration-200" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Hanna Photo 4">
+            </div>
+            <!-- Photo 5 -->
+            <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer active:scale-95 transition-transform duration-200" onclick="openLightbox(this)">
+                <img src="https://images.unsplash.com/photo-1621091211034-53136cc1eb32?q=80&w=600&auto=format&fit=crop" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Hanna Photo 5">
+            </div>
+             <!-- Photo 6 (Placeholder) -->
+             <div class="group relative aspect-square overflow-hidden rounded-xl flex items-center justify-center bg-rose-50 text-center p-4 border-2 border-dashed border-rose-200">
+                <div>
+                    <i data-lucide="camera" class="mx-auto text-rose-300 mb-2"></i>
+                    <p class="text-rose-400 text-xs md:text-sm font-medium mt-1">Saving space for our first selfie together</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LITTLE THINGS I LOVE -->
+    <section class="py-16 bg-stone-50 px-4 fade-in-section">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl text-rose-500 script-font mb-8">The Little Things I Love</h2>
+            
+            <div class="flex flex-wrap justify-center gap-3 md:gap-4">
+                <span class="pill-hover bg-white px-5 py-2 md:px-6 md:py-3 rounded-full shadow-sm text-stone-600 border border-stone-100 cursor-default transition-all duration-300 select-none text-sm md:text-base">
+                    The way you say "Sweetie" 🥺
+                </span>
+                <span class="pill-hover bg-white px-5 py-2 md:px-6 md:py-3 rounded-full shadow-sm text-stone-600 border border-stone-100 cursor-default transition-all duration-300 select-none text-sm md:text-base">
+                    Your sleepy voice 💤
+                </span>
+                <span class="pill-hover bg-white px-5 py-2 md:px-6 md:py-3 rounded-full shadow-sm text-stone-600 border border-stone-100 cursor-default transition-all duration-300 select-none text-sm md:text-base">
+                    Your shy smile
+                </span>
+                <span class="pill-hover bg-white px-5 py-2 md:px-6 md:py-3 rounded-full shadow-sm text-stone-600 border border-stone-100 cursor-default transition-all duration-300 select-none text-sm md:text-base">
+                    Your random texts
+                </span>
+                <span class="pill-hover bg-white px-5 py-2 md:px-6 md:py-3 rounded-full shadow-sm text-stone-600 border border-stone-100 cursor-default transition-all duration-300 select-none text-sm md:text-base">
+                    Your kindness
+                </span>
+                <span class="pill-hover bg-white px-5 py-2 md:px-6 md:py-3 rounded-full shadow-sm text-stone-600 border border-stone-100 cursor-default transition-all duration-300 select-none text-sm md:text-base">
+                    Just being YOU ❤️
+                </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE LETTER -->
+    <section class="py-20 md:py-24 px-4 bg-gradient-to-b from-stone-50 to-rose-100 fade-in-section">
+        <div class="max-w-2xl mx-auto text-center">
+            <h2 class="text-3xl font-bold text-stone-800 mb-8 font-serif">A Letter To My Hanna</h2>
+            
+            <!-- Envelope UI -->
+            <div id="envelope" class="bg-white max-w-lg mx-auto p-6 md:p-12 rounded-lg shadow-2xl relative transition-all duration-700 cursor-pointer group active:scale-95" onclick="openLetter()">
+                
+                <!-- Envelope Cover (Visible initially) -->
+                <div id="envelope-cover" class="absolute inset-0 bg-white z-20 flex flex-col items-center justify-center rounded-lg border-2 border-rose-100">
+                    <!-- Added Bouncing Animation to Indicate Interaction -->
+                    <div class="bg-rose-50 p-4 rounded-full mb-4 animate-bounce group-hover:scale-110 transition-transform duration-300">
+                        <i data-lucide="mail" class="text-rose-400" size="48"></i>
+                    </div>
+                    <p class="text-stone-500 font-serif italic">Tap to open</p>
+                    <div class="w-full h-1 bg-rose-100 absolute bottom-0 left-0"></div>
+                    <div class="w-full h-1 bg-rose-100 absolute top-0 left-0"></div>
+                </div>
+
+                <!-- The Letter Content (Hidden initially) -->
+                <div id="letter-content" class="opacity-0 transform translate-y-4 transition-all duration-1000">
+                    <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-24 md:w-32 h-6 md:h-8 bg-rose-200 opacity-60 rotate-2"></div>
+                    
+                    <div class="prose prose-stone text-stone-600 leading-relaxed font-serif text-base md:text-lg text-left">
+                        <p class="font-bold text-rose-500">Dear Hanna,</p>
+                        <p>
+                            I wanted to write this so you can always come back to it whenever you miss me or feel the distance between us.
+                        </p>
+                        <p>
+                            I know it's not always easy. The distance, the time difference, and wishing we could just teleport to each other. But you make every mile worth it. You make the waiting worth it.
+                        </p>
+                        <p>
+                            Thank you for trusting me with your heart. I promise to take care of it, whether I'm in India or standing right next to you in the Philippines. You are my favorite thought in the morning and my last wish at night.
+                        </p>
+                        <p>
+                            I can't wait for the day we close this gap. Until then, remember that you are so incredibly loved.
+                        </p>
+                        <br>
+                        <p>
+                            Love always,<br>
+                            <span class="text-rose-500 font-bold script-font text-3xl block mt-2">Your Sweetie</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-rose-900 text-rose-200 py-8 text-center text-sm border-t border-rose-800">
+        <p>Made for my Hanna by her Sweetie</p>
+        <p class="mt-2 text-xs opacity-70">India 🇮🇳 &bull; Philippines 🇵🇭</p>
+        <div class="mt-4 animate-bounce">
+            ❤️
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX MODAL -->
+    <div id="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" alt="Full screen memory">
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. CLOCK LOGIC
+        function updateClocks() {
+            const now = new Date();
+            
+            // India Time (UTC+5:30)
+            const indiaOptions = { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false };
+            const indiaTime = now.toLocaleTimeString('en-US', indiaOptions);
+            document.getElementById('india-time').innerText = indiaTime;
+
+            // Philippines Time (UTC+8:00)
+            const phOptions = { timeZone: 'Asia/Manila', hour: '2-digit', minute: '2-digit', hour12: false };
+            const phTime = now.toLocaleTimeString('en-US', phOptions);
+            document.getElementById('ph-time').innerText = phTime;
+        }
+        setInterval(updateClocks, 1000);
+        updateClocks(); // Run immediately
+
+        // 2. LETTER OPENING LOGIC
+        function openLetter() {
+            const cover = document.getElementById('envelope-cover');
+            const content = document.getElementById('letter-content');
+            
+            // Fade out cover
+            cover.style.opacity = '0';
+            cover.style.pointerEvents = 'none'; // Allow clicks to pass through
+            
+            // Show content
+            setTimeout(() => {
+                content.style.opacity = '1';
+                content.style.transform = 'translateY(0)';
+            }, 300);
+        }
+
+        // 3. FALLING PETALS LOGIC
+        function createPetals() {
+            const container = document.getElementById('petals-container');
+            const petalCount = 15; // Number of petals
+            
+            for (let i = 0; i < petalCount; i++) {
+                const petal = document.createElement('div');
+                petal.classList.add('petal');
+                
+                // Randomize positions and animation details
+                const left = Math.random() * 100;
+                const animDuration = 6 + Math.random() * 5;
+                const delay = Math.random() * 5;
+                const size = 10 + Math.random() * 10;
+                
+                petal.style.left = `${left}%`;
+                petal.style.width = `${size}px`;
+                petal.style.height = `${size}px`;
+                petal.style.animationDuration = `${animDuration}s`;
+                petal.style.animationDelay = `${delay}s`;
+                petal.style.opacity = Math.random() * 0.7;
+
+                container.appendChild(petal);
+            }
+        }
+        createPetals();
+
+        // 4. LIGHTBOX LOGIC
+        function openLightbox(element) {
+            const imgSrc = element.querySelector('img').src;
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            
+            lightboxImg.src = imgSrc;
+            lightbox.classList.add('active');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+        }
+
+        // 5. MUSIC PLACEHOLDER
+        function toggleMusic() {
+            alert("To make this perfect, you can add an MP3 link in the code! 🎵");
+        }
+
+        // 6. SCROLL ANIMATIONS
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = { threshold: 0.1 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in-section').forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
